@@ -1,0 +1,60 @@
+# Rust
+target/
+**/*.rs.bk
+*.pdb
+
+# Debug files
+debug/
+*.dSYM/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Testing
+.coverage
+htmlcov/
+
+# Benchmark results
+target/criterion/
+
+# Docker
+docker-compose.override.yml
+
+# OS
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Configuration overrides
+config.local.yaml
+*.local.yaml
+
+/models/
+
+# Runtime audit output
+audit/
+
+# Frontend dependencies (crates/checkstream-demo/web); web/dist stays committed
+# because rust-embed embeds it at compile time
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]

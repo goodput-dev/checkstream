@@ -1,0 +1,74 @@
+[package]
+name = "checkstream-proxy"
+description = "High-performance HTTP/SSE proxy server for LLM guardrails with sub-10ms latency"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "README.md"
+
+[[bin]]
+name = "checkstream-proxy"
+path = "src/main.rs"
+
+[dependencies]
+# Workspace crates
+checkstream-core = { version = "0.1.0", path = "../checkstream-core" }
+checkstream-policy = { version = "0.1.0", path = "../checkstream-policy" }
+checkstream-classifiers = { version = "0.1.0", path = "../checkstream-classifiers" }
+checkstream-telemetry = { version = "0.1.0", path = "../checkstream-telemetry" }
+
+# Async runtime and HTTP
+tokio = { workspace = true }
+hyper = { workspace = true }
+hyper-util = { workspace = true }
+tower = { workspace = true }
+axum = { workspace = true }
+
+# HTTP client for backend
+reqwest = { workspace = true }
+
+# Data handling
+bytes = { workspace = true }
+tokio-util = { workspace = true }
+futures = { workspace = true }
+futures-util = { workspace = true }
+pin-project = { workspace = true }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+
+# Error handling
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# Logging and metrics
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+metrics = { workspace = true }
+metrics-exporter-prometheus = { workspace = true }
+
+# Configuration
+config = { workspace = true }
+clap = { workspace = true }
+
+# Utilities
+uuid = { workspace = true }
+
+# Security
+subtle = "2.5"
+url = "2.5"
+
+# HTTP middleware
+tower-http = { version = "0.5", features = ["limit", "set-header"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util", "macros"] }
+criterion = { workspace = true }
